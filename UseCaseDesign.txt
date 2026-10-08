@@ -1,0 +1,133 @@
+Main Screen
+
+UC-01: Browse Subscription Plans & Feature Tiers
+
+1. Select your SAAS platform according to your requirement . 
+2. Displays various cards and shows the features for various subscription plan accordingly in the unordered list.
+
+
+UC-02: Register Company Account & Tenant Provisioning
+
+1. Various fields are shown at the time of registration , It varies from username,organisation domain and billing Preferences. 
+It is stored in the system admin details as the company name column and a seperate db schema is created for that company. 
+
+UC-03: Process Subscription Checkout & Payment
+
+Connects with payment gateway like razorpay to get the payment success/error and forwards the invoice to the customer through SFTP(email). 
+Invoice generation we are not sure if we can use third Party API . 
+
+
+
+
+
+
+
+Tenant Admin 
+
+UC-04: Single User Onboarding with Auto-Identity Generation
+
+Onboarding of a single employee by entering their email and triggering a mail with unique identity ID and link for password generation.
+
+UC-05: Bulk User Onboarding via CSV Import
+
+Onboarding the users with the required fields only like employeeId, FullName, department , designation.  
+
+UC-06 : 1-Click Employee Offboarding & Access Revocation
+
+Revoking the accesss of the employees by one click and 
+1. Assets assigned to the user would move to the available pool. 
+
+2. If the user is part of the team that takes tickets, reassign all those tickets to the manager. (or relevant person)
+
+3. Sends an offboarding mail. 
+
+UC-07 : Search & Filter User Identity 
+
+THe main screen would show the relevant fields that are inserted by the tenant at the time of onbaording the employee . 
+This can be a tedious job to link multiple columns that are already present and there is a chance of duplication  here. 
+
+However the main screen is quite simple to create and would show all the columns present . 
+
+
+
+Access Screen : 
+
+UC -08 : Create a role and assigning to the identity
+1. A role can be created with different fields like access_id , access_name , description , valid from , valid to , department , user id 
+
+2. Roles can be configured and assigned to the identity through this only . 
+
+UC-09 : Creating clusters for the specific role . 
+
+1. Creating cluster_id , cluster_name , description, etc for dealing with specific type of tickets only and can be created by tenant admin only.
+
+
+UC : Adding the  cluster for the specific asset . 
+1. The cluster needs to be linked with the particular asset so that routing can happen to the specific resolver group only. 
+
+Ticket Screen: 
+
+UC-10 : Creating Pre-configured tickets. 
+
+1. Creating pre-configured tickets can be done by the tenant admin only . 
+2. Crating tickets by using ticket_id, ticket_name , description , group_name , group_id , department, severity etc 
+3. Assigning tickets to the specific clusters which are part of the issue ticket. 
+
+
+UC-11 : Tickets dashboard and link popup open
+
+1. Creating a ticket dashboard and aggregating all the tickets in the specific dashboard
+2. Link popup will open the ticket details . The page that is created by the employee with all the information and logs and audit history would be shown
+
+
+
+Asset Screen : 
+
+UC-12 : CRUD operations with assets. 
+1. Assets fields can be asset_id , asset_name , description, total_available_units , free_units, FutureBasketOrder(boolean) , requested_from_employees(boolean) , user_id assigned to the asset. 
+
+2 tables can be created here . 
+
+One linking the assets with the users and 2nd one can be making the details of the assets present i.e. group of assets 
+
+
+
+Employee : 
+
+UC-13 : Employee Profile and assigned assets 
+1. Profile would show all the details filled by the tenant admin at the time of onboarding and Assets shows the details present in the asset table . 
+
+UC-14 : Browsing self service knowledge 
+1. All the tickets created by the tenant admin are present here with the required fields only that needs to be shown 
+
+UC-15 : Raise ticket 
+1. Ticket creation involves asset , condition , impacted reportees and setting initial priority . Fields can be created accordingly .
+
+UC-16 : Ticket status and routing . 
+1. Routing would be done to the cluster_id in which the asset and condition matches. 
+
+UC:17 : cancellation of ticket. 
+1. Cancellation would lead to removal from the inbox screen of the resolver and the ticket_status would be marked as done. 
+
+
+
+
+
+
+
+Resolver group : 
+
+UC-18 : Request routing to the inbox 
+1.The request moved to the specific cluster which the employee is part of and it can see all the requests that are present in the cluster . 
+
+UC-19 : Assigning the ticket to himself. 
+1. Assigning the ticket can be done by the employee if the employee thinks that he/she is comfortable with the work and resolver_worker_id changed to user_id and ticket status changed to work in progress.
+2. Ticket assign to me button is removed from this for all the users in runtime  
+
+UC-20 : Ticket route change according to the stage change.
+1. Ticket status can be changed to the required fields and that can be decided in the ticket creating stage by the tenant admin and the tickets would be moved to that specific cluster and removed from the previous clustor inbox. 
+
+
+
+
+Note : Logs are created for the ticket and needs to be discussed on the technical aspect.
